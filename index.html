@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteGuard AI — the receptionist that answers the calls you miss</title>
+<meta name="description" content="QuoteGuard AI answers your missed calls, texts the caller back in 60 seconds, qualifies the job and books it into your calendar. Built for HVAC, plumbing, roofing and electrical contractors.">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --line:#20252d; --ink:#f2f4f7;
+    --muted:#98a2b3; --amber:#f0a030; --amber-dim:#7a5320;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(11,13,16,.88);
+         backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;letter-spacing:.12em;font-size:13px}
+  .brand span{color:var(--amber)}
+  .nav a.cta{font-size:14px;font-weight:600;color:var(--amber);text-decoration:none}
+
+  .hero{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+           font-weight:700;margin-bottom:18px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 22px;letter-spacing:-.02em;
+     font-weight:800;max-width:16ch}
+  .lede{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:58ch;margin:0 0 34px}
+  .btn{display:inline-block;background:var(--amber);color:#0b0d10;font-weight:700;
+       padding:15px 26px;border-radius:8px;text-decoration:none;font-size:16px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:10px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+  .proof{display:flex;flex-wrap:wrap;gap:34px;margin-top:52px;padding-top:32px;
+         border-top:1px solid var(--line)}
+  .proof div{min-width:130px}
+  .proof b{display:block;font-size:26px;color:var(--amber);font-weight:800}
+  .proof small{color:var(--muted);font-size:13px}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 14px;font-weight:800}
+  .sub{color:var(--muted);max-width:62ch;margin:0 0 40px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .step .n{color:var(--amber);font-weight:800;font-size:13px;letter-spacing:.14em}
+  .step h3{margin:12px 0 8px;font-size:18px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;
+        display:flex;flex-direction:column}
+  .plan.feature{border-color:var(--amber-dim);box-shadow:0 0 0 1px var(--amber-dim) inset}
+  .plan h3{margin:0 0 6px;font-size:19px}
+  .price{font-size:38px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+  .price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .plan p.desc{color:var(--muted);font-size:14.5px;margin:12px 0 20px}
+  .plan ul{list-style:none;padding:0;margin:0 0 26px;font-size:14.5px;color:#cfd6e0}
+  .plan li{padding:5px 0 5px 22px;position:relative}
+  .plan li:before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;
+                  background:var(--amber);border-radius:2px}
+  .plan .btn{margin-top:auto;text-align:center}
+
+  .faq{display:grid;gap:14px;max-width:760px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+  summary{cursor:pointer;font-weight:600;font-size:16px}
+  details p{color:var(--muted);font-size:15px;margin:12px 0 0}
+
+  footer{padding:44px 0 64px;color:var(--muted);font-size:14px}
+  footer .brand{color:var(--ink);margin-bottom:10px}
+  footer a{color:var(--muted)}
+  .fine{font-size:12.5px;color:#6b7280;margin-top:18px;max-width:70ch}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">QUOTE<span>GUARD</span> AI</div>
+    <a class="cta" href="#pricing">See pricing →</a>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="eyebrow">For HVAC · Plumbing · Roofing · Electrical</div>
+  <h1>Every missed call is a job someone else takes.</h1>
+  <p class="lede">QuoteGuard AI answers the calls you can't pick up, texts the caller back in
+  under 60 seconds, qualifies the job and books it into your calendar — while you're on a
+  roof, under a sink, or asleep.</p>
+  <div class="btnrow">
+    <a class="btn" href="https://buy.stripe.com/test_7sY3cx789ewL6Nn9d25AQ00">Start at $49/month</a>
+    <a class="btn ghost" href="#pricing">Compare the three options</a>
+  </div>
+  <div class="proof">
+    <div><b>60 sec</b><small>text-back to the caller</small></div>
+    <div><b>$410</b><small>average home-service ticket</small></div>
+    <div><b>1 job</b><small>a month covers the subscription</small></div>
+    <div><b>0</b><small>setup fee on self-serve</small></div>
+  </div>
+</div>
+
+<section class="wrap">
+  <h2>What actually happens when your phone rings</h2>
+  <p class="sub">No new hardware, no new phone number, no app for your customers to install.
+  It works on the number you already advertise.</p>
+  <div class="steps">
+    <div class="step"><div class="n">STEP 01</div><h3>You miss the call</h3>
+      <p>You're on a ladder, in a crawlspace, or with another customer. The phone rings out.</p></div>
+    <div class="step"><div class="n">STEP 02</div><h3>We text them back</h3>
+      <p>Within 60 seconds the caller gets a text from your business and an AI receptionist
+      starts the conversation.</p></div>
+    <div class="step"><div class="n">STEP 03</div><h3>The job gets qualified</h3>
+      <p>It asks what's wrong and whether it's urgent — a roof leak after a storm, no heat in
+      January, a burst pipe.</p></div>
+    <div class="step"><div class="n">STEP 04</div><h3>Booked and captured</h3>
+      <p>Name, phone, service address and a calendar slot. You get a text. The lead is in your
+      dashboard with a dollar value.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="pricing">
+  <h2>Three ways to get it running</h2>
+  <p class="sub">Same receptionist in all three. The only difference is who does the setup.</p>
+  <div class="plans">
+
+    <div class="plan">
+      <h3>Self-Serve Widget</h3>
+      <div class="price">$49<small> / month</small></div>
+      <p class="desc">You set it up, we host it. Live the day you subscribe.</p>
+      <ul>
+        <li>AI receptionist on your number and website</li>
+        <li>Missed-call text-back in under 60 seconds</li>
+        <li>Urgent-job qualification</li>
+        <li>Caller name, phone and address captured</li>
+        <li>Booking slot + dashboard with pipeline value</li>
+        <li>No setup fee, cancel any time</li>
+      </ul>
+      <a class="btn" href="https://buy.stripe.com/test_7sY3cx789ewL6Nn9d25AQ00">Subscribe — $49/month</a>
+    </div>
+
+    <div class="plan feature">
+      <h3>White-Glove Setup</h3>
+      <div class="price">$499<small> one-time</small></div>
+      <p class="desc">We install it for you and hand it back live in 48 hours.</p>
+      <ul>
+        <li>Everything in Self-Serve, configured by us</li>
+        <li>Qualifying questions written for your trade</li>
+        <li>Calendar and business number connected and tested</li>
+        <li>Live within 48 hours</li>
+        <li>15-minute handover walkthrough</li>
+        <li>First month of service included</li>
+      </ul>
+      <a class="btn" href="https://buy.stripe.com/test_dRm3cxdwxcoD3Bb88Y5AQ01">Book the install — $499</a>
+    </div>
+
+    <div class="plan">
+      <h3>White-Glove — 50% deposit</h3>
+      <div class="price">$249.50<small> now</small></div>
+      <p class="desc">Reserve your install slot; pay the balance when it goes live.</p>
+      <ul>
+        <li>Reserved slot, work starts within 24 hours</li>
+        <li>Balance of $249.50 due on go-live</li>
+        <li>Same 48-hour install and walkthrough</li>
+        <li>Refundable in full if you cancel before we start</li>
+      </ul>
+      <a class="btn ghost" href="https://buy.stripe.com/test_cNibJ3cstgETgnX3SI5AQ02">Reserve with deposit</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Questions owners actually ask</h2>
+  <div class="faq">
+    <details><summary>Do I need a new phone number?</summary>
+      <p>No. QuoteGuard runs on the business number you already advertise, and on your website
+      as a widget. Nothing changes for your customers.</p></details>
+    <details><summary>What if the caller is a supplier, not a customer?</summary>
+      <p>The receptionist asks what they need and routes it. Supplier calls get logged, not
+      booked as jobs, so your calendar stays clean.</p></details>
+    <details><summary>Does it work for my trade?</summary>
+      <p>It's built for home services — HVAC, plumbing, roofing, electrical, landscaping. The
+      qualifying questions are written per trade during setup.</p></details>
+    <details><summary>Is it a contract?</summary>
+      <p>No. The $49/month plan is month to month, cancel any time. The white-glove options are
+      one-time payments and include the first month of service.</p></details>
+    <details><summary>What do I see on the dashboard?</summary>
+      <p>Every recovered call, the lead score, the caller's details and the pipeline value in
+      dollars — so you can see what the receptionist earned you this week.</p></details>
+    <details><summary>What if it misses a call?</summary>
+      <p>That's the one thing it's built to catch. If a call goes unanswered and no text-back
+      goes out, that's a fault on us and we fix it.</p></details>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="brand">QUOTE<span>GUARD</span> AI</div>
+  <p>Missed-call receptionist for home-service contractors.<br>
+  <a href="mailto:hello@example.com">[your email]</a></p>
+  <p class="fine">Prices shown in USD. Average-ticket figure is a planning estimate, not a
+  guarantee of results. Replace the contact address and any figures with your own before
+  pointing a domain at this page.</p>
+</footer>
+
+</body>
+</html>
